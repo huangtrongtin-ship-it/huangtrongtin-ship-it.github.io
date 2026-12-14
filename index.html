@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hứa Nguyễn Trọng Tín · Quản lý dự án MEPF</title>
+<meta name="description" content="Hứa Nguyễn Trọng Tín, Quản lý dự án MEPF, chuyên ngành Điện.">
+<style>
+:root{
+  --nen:#080b14; --the:#111728; --the2:#161e33; --vien:#27314d;
+  --chu:#f2f5ff; --mo:#aab4d0;
+  --vang:#ffc53d; --xanh:#35e0d0; --tim:#8b7bff; --hong:#ff6b8b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--nen);color:var(--chu);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.6;overflow-wrap:break-word}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--xanh);outline-offset:3px}
+.khung{width:100%;max-width:1120px;margin:0 auto;padding:0 18px}
+
+/* Đầu trang */
+header{background:rgba(8,11,20,.94);border-bottom:1px solid var(--vien);z-index:20}
+header .khung{display:flex;flex-direction:column;gap:6px;padding-top:10px;padding-bottom:10px}
+.ten-nho{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:800;letter-spacing:.02em;text-decoration:none}
+.ten-nho svg{width:30px;height:30px;flex:none}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 4px;border:1px solid var(--vien);border-radius:12px;font-size:14px;font-weight:600;text-decoration:none;text-align:center;line-height:1.25}
+nav a:hover{border-color:var(--vang);color:var(--vang)}
+
+/* Khối chung */
+section{padding:56px 0;scroll-margin-top:12px}
+.nhan{display:inline-block;color:var(--xanh);font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+h2{font-size:clamp(2rem,8vw,3.4rem);line-height:1.2;font-weight:850;letter-spacing:-.01em;margin-bottom:28px}
+.the{background:linear-gradient(160deg,var(--the2),var(--the));border:1px solid var(--vien);border-radius:22px;padding:22px;min-width:0}
+.luoi{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+
+/* Khung hình: hình vẽ ở dưới, ảnh thật (nếu có) đè lên trên */
+.hinh{position:relative;overflow:hidden;background:#0c1222}
+.hinh svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+.hinh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* Giới thiệu */
+.mo-dau{padding:36px 0 48px;background:radial-gradient(60% 45% at 85% 10%,rgba(139,123,255,.28),transparent 70%),radial-gradient(55% 40% at 0% 60%,rgba(53,224,208,.16),transparent 70%)}
+.mo-dau .khung{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+h1{font-size:clamp(2.7rem,13vw,5.8rem);line-height:1.2;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:14px}
+h1 span{display:block}
+h1 span+span{color:var(--vang)}
+.chuc-danh{font-size:clamp(1.25rem,5vw,1.7rem);font-weight:700;line-height:1.4;margin-bottom:18px}
+.thong-tin{list-style:none;margin-bottom:26px;color:var(--mo)}
+.thong-tin li{display:flex;gap:12px;margin-bottom:8px}
+.thong-tin li::before{content:"";flex:none;width:10px;height:10px;margin-top:9px;background:var(--xanh);transform:rotate(45deg)}
+.thong-tin strong{color:var(--chu)}
+.nut{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 28px;border-radius:999px;background:var(--vang);color:#181204;font-weight:800;font-size:18px;text-decoration:none;text-align:center}
+.nut:hover{filter:brightness(1.08)}
+.chan-dung{aspect-ratio:4/5;width:100%;max-width:420px;margin:0 auto;border-radius:28px;border:1px solid var(--vien)}
+
+/* Con số */
+.so{padding:0 0 24px}
+.so .luoi{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.so .the{padding:18px 14px;border-top:4px solid var(--vang)}
+.so .the:nth-child(2){border-top-color:var(--xanh)}
+.so .the:nth-child(3){border-top-color:var(--hong)}
+.so .the:nth-child(4){border-top-color:var(--tim)}
+.so b{display:block;font-size:clamp(2.6rem,12vw,4rem);line-height:1.1;font-weight:900;margin-bottom:6px}
+.so p{color:var(--mo);font-size:15px;line-height:1.45}
+
+/* Năng lực */
+.bieu-tuong{width:84px;height:84px;margin-bottom:14px;display:block}
+h3{font-size:1.45rem;line-height:1.3;margin-bottom:12px}
+.the-nho{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.the-nho li{padding:8px 14px;border-radius:12px;background:#0b1020;border:1px solid var(--vien);font-weight:600;font-size:16px}
+
+/* Dự án */
+.du-an{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.du-an .hinh{aspect-ratio:400/260;width:100%}
+.noi-dung{padding:22px}
+.du-an h3{font-size:clamp(1.7rem,7vw,2.2rem);font-weight:850;margin-bottom:10px}
+.vai-tro{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.vai-tro span{padding:5px 12px;border-radius:999px;font-size:14px;font-weight:800;background:var(--vang);color:#181204}
+.vai-tro span+span{background:transparent;color:var(--xanh);border:1px solid var(--xanh)}
+dl div{border-top:1px solid var(--vien);padding:10px 0}
+dt{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--mo);font-weight:700}
+
+/* Thành tích */
+.giai .the{text-align:left}
+.giai .nam{display:block;font-size:3.2rem;font-weight:900;line-height:1.15;color:var(--vang)}
+.giai p{color:var(--mo)}
+
+/* Hành trình */
+.hanh-trinh{list-style:none;counter-reset:buoc;position:relative}
+.hanh-trinh::before{content:"";position:absolute;left:23px;top:20px;bottom:20px;width:3px;background:linear-gradient(var(--xanh),var(--tim),var(--vang))}
+.hanh-trinh li{counter-increment:buoc;position:relative;display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.hanh-trinh li::before{content:counter(buoc);flex:none;position:relative;width:49px;height:49px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--nen);border:3px solid var(--xanh);font-weight:900}
+.hanh-trinh span{flex:1;min-width:0;padding:13px 18px;border-radius:14px;background:var(--the);border:1px solid var(--vien);font-weight:700;font-size:1.1rem}
+.hanh-trinh li:last-child::before{background:var(--vang);border-color:var(--vang);color:#181204}
+.hanh-trinh li:last-child span{border-color:var(--vang)}
+
+/* Liên hệ */
+.lien-he .the{text-align:center;padding:38px 20px;background:radial-gradient(70% 90% at 50% 0%,rgba(255,197,61,.2),transparent 70%),var(--the)}
+.lien-he h2{margin-bottom:22px}
+.lien-he svg{width:100%;max-width:320px;height:auto;margin:0 auto 20px;display:block}
+.lien-he .nut{max-width:100%;overflow-wrap:anywhere;font-size:clamp(15px,4.4vw,19px);padding:12px 20px}
+
+footer{border-top:1px solid var(--vien);padding:28px 0 40px;color:var(--mo);font-size:15px}
+
+@media (min-width:700px){
+  .khung{padding:0 32px}
+  .so .luoi{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .nang-luc{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .giai,.hoc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ds-du-an{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ds-du-an .rong{grid-column:1/-1;flex-direction:row}
+  .ds-du-an .rong .hinh{width:56%;aspect-ratio:auto;min-height:340px}
+  .ds-du-an .rong .noi-dung{flex:1;align-self:center;padding:30px}
+}
+@media (min-width:860px){
+  header{position:sticky;top:0}
+  header .khung{flex-direction:row;align-items:center;justify-content:space-between}
+  nav{display:flex}
+  nav a{padding:0 18px;font-size:15px}
+  section{padding:80px 0;scroll-margin-top:66px}
+  .so{padding:0 0 24px}
+  .mo-dau{padding:64px 0 80px}
+  .mo-dau .khung{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:48px}
+  .hanh-trinh{max-width:760px}
+}
+
+/* Chuyển động nhẹ, chỉ trang trí */
+@media (prefers-reduced-motion:no-preference){
+  .dong-dien{stroke-dasharray:10 12;animation:chay 1.8s linear infinite}
+  .nhap-nhay{animation:nhay 2.6s ease-in-out infinite}
+  .du-an{transition:transform .2s,border-color .2s}
+  .du-an:hover{transform:translateY(-4px);border-color:var(--xanh)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@keyframes chay{to{stroke-dashoffset:-44}}
+@keyframes nhay{50%{opacity:.35}}
+</style>
+</head>
+<body>
+
+<!-- Mẫu cửa sổ dùng chung cho các hình vẽ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="cs-vang" width="14" height="16" patternUnits="userSpaceOnUse"><rect x="3" y="4" width="8" height="8" rx="1" fill="#ffc53d" opacity=".85"/></pattern>
+    <pattern id="cs-xanh" width="14" height="16" patternUnits="userSpaceOnUse"><rect x="3" y="4" width="8" height="8" rx="1" fill="#35e0d0" opacity=".8"/></pattern>
+    <pattern id="cs-mo" width="14" height="16" patternUnits="userSpaceOnUse"><rect x="3" y="4" width="8" height="8" rx="1" fill="#8893b5" opacity=".35"/></pattern>
+    <linearGradient id="troi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2450"/><stop offset="1" stop-color="#0c1222"/></linearGradient>
+  </defs>
+</svg>
+
+<header>
+  <div class="khung">
+    <a class="ten-nho" href="#dau-trang">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#ffc53d"/><path d="M18 4 8 18h7l-2 10 11-15h-7z" fill="#181204"/></svg>
+      Hứa Nguyễn Trọng Tín
+    </a>
+    <nav aria-label="Lối tắt">
+      <a href="#nang-luc">Năng lực</a>
+      <a href="#du-an">Dự án</a>
+      <a href="#hanh-trinh">Hành trình</a>    </nav>
+  </div>
+</header>
+
+<main id="dau-trang">
+
+<section class="mo-dau">
+  <div class="khung">
+    <div>
+      <h1><span>Hứa Nguyễn</span> <span>Trọng Tín</span></h1>
+      <p class="chuc-danh">Quản lý dự án MEPF · chuyên ngành Điện</p>
+      <ul class="thong-tin">
+        <li><span>Đi làm từ năm <strong>2014</strong></span></li>
+        <li><span>Hiện làm việc tại <strong>Công ty Cổ phần Đầu tư Bất Động sản Newstar</strong></span></li>
+      </ul>
+    </div>
+
+    <div class="hinh chan-dung">
+      <svg viewBox="0 0 400 500" role="img" aria-label="Hình minh hoạ kỹ sư đội mũ bảo hộ">
+        <rect width="400" height="500" fill="url(#troi)"/>
+        <circle cx="200" cy="205" r="150" fill="#8b7bff" opacity=".18"/>
+        <circle cx="200" cy="205" r="112" fill="#8b7bff" opacity=".2"/>
+        <g fill="none" stroke="#35e0d0" stroke-width="3" opacity=".75">
+          <path class="dong-dien" d="M0 90h60l30 30v60"/>
+          <path class="dong-dien" d="M400 130h-55l-28 28v50"/>
+          <path class="dong-dien" d="M0 330h45l25-25h25"/>
+          <path class="dong-dien" d="M400 320h-48l-22-22h-25"/>
+        </g>
+        <g fill="#35e0d0"><circle cx="90" cy="184" r="7"/><circle cx="317" cy="212" r="7"/><circle cx="98" cy="305" r="7"/><circle cx="302" cy="298" r="7"/></g>
+        <path d="M62 500c6-92 62-140 138-140s132 48 138 140z" fill="#27335c"/>
+        <path d="M128 378 110 500h62l-8-128zM272 378l18 122h-62l8-128z" fill="#ffc53d"/>
+        <path d="M118 440h52M230 440h52" stroke="#f2f5ff" stroke-width="10"/>
+        <rect x="177" y="300" width="46" height="70" rx="20" fill="#d99c78"/>
+        <ellipse cx="200" cy="252" rx="66" ry="76" fill="#eab391"/>
+        <circle cx="175" cy="256" r="6" fill="#181204"/><circle cx="225" cy="256" r="6" fill="#181204"/>
+        <path d="M177 294q23 18 46 0" fill="none" stroke="#181204" stroke-width="5" stroke-linecap="round"/>
+        <path d="M118 220c0-60 36-96 82-96s82 36 82 96z" fill="#ffc53d"/>
+        <rect x="104" y="212" width="192" height="20" rx="10" fill="#f0a800"/>
+        <rect x="186" y="118" width="28" height="76" rx="10" fill="#ffe09a"/>
+      </svg>
+      <img src="anh/chan-dung.jpg" alt="" onerror="this.remove()">
+    </div>
+  </div>
+</section>
+
+<section class="so" aria-label="Con số nổi bật">
+  <div class="khung">
+    <div class="luoi">
+      <div class="the"><b>2014</b><p>Đi làm từ năm 2014</p></div>
+      <div class="the"><b>5</b><p>Dự án tiêu biểu</p></div>
+      <div class="the"><b>2</b><p>Danh hiệu (gồm 1 danh hiệu tập thể)</p></div>
+      <div class="the"><b>Hạng 2</b><p>Chứng chỉ hành nghề giám sát</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="nang-luc">
+  <div class="khung">
+    <span class="nhan">Năng lực</span>
+    <h2>Chuyên môn, quản lý, công cụ</h2>
+    <div class="luoi nang-luc">
+      <div class="the">
+        <svg class="bieu-tuong" viewBox="0 0 84 84" aria-hidden="true">
+          <rect width="84" height="84" rx="22" fill="#ffc53d" opacity=".14"/>
+          <path d="M47 12 24 47h16l-5 25 26-37H45z" fill="#ffc53d"/>
+        </svg>
+        <h3>Chuyên môn</h3>
+        <ul class="the-nho"><li>Giám sát thi công</li><li>Chuyên ngành Điện</li></ul>
+      </div>
+      <div class="the">
+        <svg class="bieu-tuong" viewBox="0 0 84 84" aria-hidden="true">
+          <rect width="84" height="84" rx="22" fill="#35e0d0" opacity=".14"/>
+          <path class="dong-dien" d="M42 42 21 23M42 42l22-18M42 42 22 62M42 42l21 20" stroke="#35e0d0" stroke-width="3" fill="none"/>
+          <circle cx="42" cy="42" r="12" fill="#35e0d0"/>
+          <g fill="#f2f5ff"><circle cx="21" cy="23" r="7"/><circle cx="64" cy="24" r="7"/><circle cx="22" cy="62" r="7"/><circle cx="63" cy="62" r="7"/></g>
+        </svg>
+        <h3>Quản lý</h3>
+        <ul class="the-nho"><li>Điều phối nhà thầu</li><li>Tiến độ</li><li>Chi phí</li><li>Phương án vận hành</li><li>Phương án tối ưu chi phí</li></ul>
+      </div>
+      <div class="the">
+        <svg class="bieu-tuong" viewBox="0 0 84 84" aria-hidden="true">
+          <rect width="84" height="84" rx="22" fill="#8b7bff" opacity=".18"/>
+          <rect x="14" y="19" width="56" height="37" rx="5" fill="none" stroke="#8b7bff" stroke-width="4"/>
+          <path d="M31 68h22M42 56v12" stroke="#8b7bff" stroke-width="4" stroke-linecap="round"/>
+          <path d="M25 46l11-17 9 12 6-7 9 12z" fill="#35e0d0"/>
+        </svg>
+        <h3>Công cụ</h3>
+        <ul class="the-nho"><li>AutoCAD</li><li>Excel</li><li>AI</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="du-an">
+  <div class="khung">
+    <span class="nhan">Dự án</span>
+    <h2>Năm dự án tiêu biểu</h2>
+    <div class="luoi ds-du-an">
+
+      <article class="the du-an rong">
+        <div class="hinh">
+          <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Hình minh hoạ chung cư hai tháp">
+            <rect width="400" height="260" fill="url(#troi)"/>
+            <circle class="nhap-nhay" cx="340" cy="48" r="22" fill="#ffc53d"/>
+            <g fill="#232e55"><rect x="96" y="34" width="84" height="196"/><rect x="214" y="34" width="84" height="196"/></g>
+            <g fill="url(#cs-vang)"><rect x="96" y="44" width="84" height="176"/><rect x="214" y="44" width="84" height="176"/></g>
+            <path d="M92 34h92M210 34h92" stroke="#35e0d0" stroke-width="6"/>
+            <rect x="72" y="212" width="250" height="20" fill="#35426f"/>
+            <rect y="232" width="400" height="28" fill="#141b33"/>
+            <path class="dong-dien" d="M0 246h400" stroke="#35e0d0" stroke-width="3"/>
+          </svg>
+          <img src="anh/emerald-68.jpg" alt="Dự án Emerald 68" onerror="this.remove()">
+        </div>
+        <div class="noi-dung">
+          <h3>Emerald 68</h3>
+          <p class="vai-tro"><span>Quản lý dự án</span></p>
+          <dl>
+            <div><dt>Thời gian</dt><dd>2023–2025</dd></div>
+            <div><dt>Quy mô dự án</dt><dd>Chung cư, 2 tháp 39 tầng nổi + 3 tầng hầm, Vĩnh Phú, Thuận An</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="the du-an">
+        <div class="hinh">
+          <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Hình minh hoạ chung cư năm khối">
+            <rect width="400" height="260" fill="url(#troi)"/>
+            <g fill="#f2f5ff" opacity=".12"><ellipse cx="80" cy="50" rx="46" ry="14"/><ellipse cx="318" cy="34" rx="56" ry="13"/></g>
+            <g fill="#232e55"><rect x="30" y="92" width="56" height="140"/><rect x="101" y="60" width="56" height="172"/><rect x="172" y="44" width="56" height="188"/><rect x="243" y="60" width="56" height="172"/><rect x="314" y="92" width="56" height="140"/></g>
+            <g fill="url(#cs-xanh)"><rect x="30" y="100" width="56" height="128"/><rect x="101" y="68" width="56" height="160"/><rect x="172" y="52" width="56" height="176"/><rect x="243" y="68" width="56" height="160"/><rect x="314" y="100" width="56" height="128"/></g>
+            <path d="M30 92h56M101 60h56M172 44h56M243 60h56M314 92h56" stroke="#8b7bff" stroke-width="6"/>
+            <rect y="230" width="400" height="30" fill="#141b33"/>
+          </svg>
+          <img src="anh/ldg-sky.jpg" alt="Dự án LDG Sky" onerror="this.remove()">
+        </div>
+        <div class="noi-dung">
+          <h3>LDG Sky</h3>
+          <p class="vai-tro"><span>Quản lý dự án</span></p>
+          <dl>
+            <div><dt>Thời gian</dt><dd>2025–2026</dd></div>
+            <div><dt>Quy mô dự án</dt><dd>Chung cư, 5 khối, 30 tầng, khu đô thị Bình Nguyên, Dĩ An</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="the du-an">
+        <div class="hinh">
+          <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Hình minh hoạ ba block A, B, C">
+            <rect width="400" height="260" fill="url(#troi)"/>
+            <g fill="#232e55"><rect x="50" y="62" width="84" height="170"/><rect x="158" y="82" width="84" height="150"/><rect x="266" y="62" width="84" height="170"/></g>
+            <g fill="url(#cs-vang)"><rect x="50" y="90" width="84" height="128"/><rect x="266" y="90" width="84" height="128"/></g>
+            <rect x="158" y="110" width="84" height="112" fill="url(#cs-mo)"/>
+            <g fill="#f2f5ff" font-size="22" font-weight="800" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif"><text x="92" y="84">A</text><text x="200" y="104" opacity=".55">B</text><text x="308" y="84">C</text></g>
+            <rect y="232" width="400" height="28" fill="#141b33"/>
+            <g fill="#35e0d0"><circle cx="28" cy="222" r="14"/><circle cx="146" cy="224" r="11"/><circle cx="254" cy="224" r="11"/><circle cx="374" cy="222" r="14"/></g>
+          </svg>
+          <img src="anh/ecoxuan.jpg" alt="Dự án Ecoxuan" onerror="this.remove()">
+        </div>
+        <div class="noi-dung">
+          <h3>Ecoxuan Block A, C</h3>
+          <p class="vai-tro"><span>Chỉ huy phó</span></p>
+          <dl>
+            <div><dt>Thời gian</dt><dd>2021–2023</dd></div>
+            <div><dt>Quy mô dự án</dt><dd>Chung cư tại Lái Thiêu; cả dự án 3 block A, B, C, 740 căn</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="the du-an">
+        <div class="hinh">
+          <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Hình minh hoạ tháp chung cư">
+            <rect width="400" height="260" fill="url(#troi)"/>
+            <circle cx="78" cy="62" r="28" fill="#ff6b8b" opacity=".8"/>
+            <path d="M150 232V52l50-28 50 28v180z" fill="#232e55"/>
+            <rect x="158" y="62" width="84" height="160" fill="url(#cs-xanh)"/>
+            <rect x="96" y="160" width="54" height="72" fill="#1d274a"/><rect x="250" y="140" width="60" height="92" fill="#1d274a"/>
+            <g fill="url(#cs-mo)"><rect x="96" y="166" width="54" height="64"/><rect x="250" y="146" width="60" height="80"/></g>
+            <rect y="232" width="400" height="28" fill="#10304a"/>
+            <path class="dong-dien" d="M0 243h400M20 253h400" stroke="#35e0d0" stroke-width="2" opacity=".7"/>
+          </svg>
+          <img src="anh/marina-tower.jpg" alt="Dự án Marina Tower" onerror="this.remove()">
+        </div>
+        <div class="noi-dung">
+          <h3>Marina Tower</h3>
+          <p class="vai-tro"><span>Trưởng Block</span></p>
+          <dl>
+            <div><dt>Thời gian</dt><dd>2017–2021</dd></div>
+            <div><dt>Quy mô dự án</dt><dd>Chung cư tại Vĩnh Phú, đất 10.655 m²</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="the du-an">
+        <div class="hinh">
+          <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Hình minh hoạ một tòa chung cư bên sân golf">
+            <rect width="400" height="260" fill="url(#troi)"/>
+            <rect x="196" y="36" width="130" height="190" fill="#232e55"/>
+            <rect x="205" y="46" width="112" height="176" fill="url(#cs-vang)"/>
+            <path d="M190 36h142" stroke="#35e0d0" stroke-width="6"/>
+            <path d="M0 210q100-42 210 4t190-10v56H0z" fill="#12584f"/>
+            <path d="M0 236q120-30 240 6t160-6v24H0z" fill="#177a69"/>
+            <ellipse cx="92" cy="220" rx="22" ry="6" fill="#0b1020"/>
+            <path d="M92 220v-78" stroke="#f2f5ff" stroke-width="4"/>
+            <path d="M94 142l38 12-38 14z" fill="#ff6b8b"/>
+            <circle cx="126" cy="226" r="6" fill="#f2f5ff"/>
+          </svg>
+          <img src="anh/emerald-golf-view.jpg" alt="Dự án Emerald Golf View" onerror="this.remove()">
+        </div>
+        <div class="noi-dung">
+          <h3>Emerald Golf View</h3>
+          <p class="vai-tro"><span>Quản lý vận hành</span> <span>Kiêm nhiệm</span></p>
+          <dl>
+            <div><dt>Thời gian</dt><dd>2023–2025 (cùng thời gian với Emerald 68)</dd></div>
+            <div><dt>Quy mô dự án</dt><dd>Chung cư tại Thuận An, 1 tòa, 1.091 căn</dd></div>
+          </dl>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="thanh-tich">
+  <div class="khung">
+    <span class="nhan">Thành tích</span>
+    <h2>Ghi nhận trong công việc</h2>
+    <div class="luoi giai">
+      <div class="the">
+        <svg class="bieu-tuong" viewBox="0 0 84 84" aria-hidden="true">
+          <path d="M24 6h14l8 28H32zM60 6H46l-8 28h14z" fill="#8b7bff"/>
+          <circle cx="42" cy="52" r="26" fill="#ffc53d"/>
+          <path d="m42 37 4.5 9.5 10 1.3-7.3 7 1.9 10.2-9.1-5-9.1 5 1.9-10.2-7.3-7 10-1.3z" fill="#181204"/>
+        </svg>
+        <span class="nam">2019</span>
+        <h3>Nhân viên xuất sắc</h3>
+        <p>Thời gian làm dự án Marina Tower.</p>
+      </div>
+      <div class="the">
+        <svg class="bieu-tuong" viewBox="0 0 84 84" aria-hidden="true">
+          <path d="M24 12h36v20c0 12-8 21-18 21s-18-9-18-21z" fill="#ffc53d"/>
+          <path d="M24 18H11c0 14 6 20 16 21M60 18h13c0 14-6 20-16 21" fill="none" stroke="#ffc53d" stroke-width="5"/>
+          <path d="M36 52h12v14H36z" fill="#f0a800"/>
+          <rect x="24" y="66" width="36" height="11" rx="3" fill="#8b7bff"/>
+        </svg>
+        <span class="nam">2024</span>
+        <h3>Ban quản lý dự án xuất sắc</h3>
+        <p>Dự án Emerald 68. Danh hiệu của cả Ban.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hanh-trinh">
+  <div class="khung">
+    <span class="nhan">Hành trình nghề</span>
+    <h2>Bảy vị trí đã làm</h2>
+    <ol class="hanh-trinh">
+      <li><span>Nhân viên</span></li>
+      <li><span>Giám sát</span></li>
+      <li><span>Giám sát chính</span></li>
+      <li><span>Trưởng hệ điện</span></li>
+      <li><span>Chỉ huy phó</span></li>
+      <li><span>Chuyên viên Ban QLDA</span></li>
+      <li><span>Quản lý dự án</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="hoc-van">
+  <div class="khung">
+    <span class="nhan">Nền tảng</span>
+    <h2>Học vấn và chứng chỉ</h2>
+    <div class="luoi hoc">
+      <div class="the">
+        <svg class="bieu-tuong" viewBox="0 0 84 84" aria-hidden="true">
+          <path d="M4 32 42 15l38 17-38 17z" fill="#8b7bff"/>
+          <path d="M20 43v18c12 11 32 11 44 0V43L42 53z" fill="#35e0d0"/>
+          <path d="M72 36v24" stroke="#ffc53d" stroke-width="4"/>
+          <circle cx="72" cy="64" r="6" fill="#ffc53d"/>
+        </svg>
+        <h3>Trường Đại học Sư phạm Kỹ thuật TP. Hồ Chí Minh</h3>
+        <p>Tốt nghiệp loại khá.</p>
+      </div>
+      <div class="the">
+        <svg class="bieu-tuong" viewBox="0 0 84 84" aria-hidden="true">
+          <rect x="10" y="10" width="64" height="52" rx="6" fill="#f2f5ff"/>
+          <path d="M20 23h44M20 33h30M20 43h22" stroke="#27314d" stroke-width="4" stroke-linecap="round"/>
+          <path d="m50 60-6 20 12-6 12 6-6-20z" fill="#ff6b8b"/>
+          <circle cx="56" cy="53" r="14" fill="#ffc53d"/>
+          <path d="m49 53 5 5 9-10" fill="none" stroke="#181204" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3>Chứng chỉ hành nghề giám sát</h3>
+        <p>Giám sát lắp đặt thiết bị công trình, hạng 2.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lien-he" class="lien-he">
+  <div class="khung">
+    <div class="the">
+      <svg viewBox="0 0 320 110" aria-hidden="true">
+        <path class="dong-dien" d="M62 55h56M202 55h56" stroke="#35e0d0" stroke-width="4" fill="none"/>
+        <circle cx="34" cy="55" r="26" fill="#8b7bff"/><circle cx="286" cy="55" r="26" fill="#35e0d0"/>
+        <g fill="#0c1222"><circle cx="34" cy="47" r="8"/><path d="M20 70c2-18 26-18 28 0z"/><circle cx="286" cy="47" r="8"/><path d="M272 70c2-18 26-18 28 0z"/></g>
+        <rect x="118" y="26" width="84" height="58" rx="10" fill="#ffc53d"/>
+        <path d="m124 34 36 28 36-28" fill="none" stroke="#181204" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h2>Sẵn sàng kết nối, hợp tác</h2>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="khung">
+    <p>Quy mô dự án lấy từ các trang tin bất động sản, là quy mô của dự án, không phải khối lượng cá nhân phụ trách. Hình vẽ trên trang là hình minh hoạ.</p>
+    <p>Hứa Nguyễn Trọng Tín</p>
+  </div>
+</footer>
+
+</body>
+</html>
